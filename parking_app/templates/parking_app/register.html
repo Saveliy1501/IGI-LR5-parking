@@ -6,6 +6,10 @@
     <form method="post">
         {% csrf_token %}
         {{ form.as_p }}
+        <div>
+            <label>Промокод (недоступно для изменения):</label>
+            <input type="text" value="WELCOME20" disabled>
+        </div>
         <button type="submit" class="btn">Зарегистрироваться</button>
     </form>
     <p><a href="{% url 'login' %}">Уже есть аккаунт? Войти</a></p>

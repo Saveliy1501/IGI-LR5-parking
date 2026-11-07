@@ -2,7 +2,7 @@
 
 {% block content %}
 <article class="card">
-    <h1>{{ news.title }}</h1>
+    <h1 class="article-title">{{ news.title }}</h1>
     
     {% if news.image %}
         <figure>
@@ -15,7 +15,10 @@
     
     <hr>
     
-    <p>{{ news.content }}</p>
+    <!-- Многоколоночный макет -->
+    <div class="news-content article-text">
+        {{ news.content }}
+    </div>
     
     <a href="{% url 'news_list' %}" class="btn">← К списку новостей</a>
 </article>

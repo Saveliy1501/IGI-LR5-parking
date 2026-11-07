@@ -1,7 +1,8 @@
 {% extends 'parking_app/base.html' %}
+{% load static %}
 
 {% block content %}
-<h1>О компании</h1>
+<h1 class="article-title">О компании</h1>
 
 <div class="card">
     {% if info %}
@@ -9,12 +10,12 @@
     <p>{{ info.text|linebreaks }}</p>
 
     {% if info.logo %}
-    <img src="{{ info.logo.url }}" alt="Логотип" style="max-width:200px;">
+    <img src="{{ info.logo.url }}" alt="Логотип" class="logo-transform">
     {% endif %}
 
     {% if info.video_url %}
-    <h3 id="video">Видео о компании</h3>
-    <div>
+    <h3 id="video">🎬 Видео о компании</h3>
+    <div class="video-wrapper">
         <iframe width="560" height="315" src="https://www.youtube.com/embed/HTm3OHyMjhQ?si=4aTh4AG17nTf-sYM"
             title="YouTube video player" frameborder="0"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
@@ -23,13 +24,14 @@
     </div>
     {% endif %}
 
-    <h3 id="audio">Аудио приветствие</h3>
-    <audio controls>
+    <h3 id="audio">🎵 Аудио приветствие</h3>
+    <audio controls class="audio-player">
         <source src="https://www.w3schools.com/html/horse.mp3" type="audio/mpeg">
+        Ваш браузер не поддерживает аудио.
     </audio>
 
     <h3>Содержание</h3>
-    <ul>
+    <ul class="toc">
         <li><a href="#history">История компании</a></li>
         <li><a href="#requisites">Реквизиты</a></li>
         <li><a href="#certificate">Сертификат</a></li>
@@ -37,10 +39,11 @@
         <li><a href="#audio">Аудио</a></li>
         <li><a href="#poem">Верш</a></li>
         <li><a href="#download">Скачать</a></li>
+        <li><a href="#listing">Листинг</a></li>
     </ul>
 
     <h3 id="poem">📝 Верш</h3>
-    <pre>
+    <pre class="poem">
 Мяжы
 
 Кінь вокам на увесь абшар зямлі:
@@ -55,7 +58,7 @@ I стопудовыя гранічныя каменьні
 Сярод лугоў бяскрайных заляглі.
     </pre>
 
-    <p>
+    <p class="poem-potential">
         Шнуры штыкоў па ўсёй зямлі<br>
         Гараць, як дзікае хаценьне,<br>
         На гасударстваў рубяжы.<br>
@@ -75,7 +78,7 @@ I стопудовыя гранічныя каменьні
     </p>
 
     <h3 id="listing">💻 Пример листинга</h3>
-    <pre><code>
+    <pre class="code-block"><code>
 function calculateParkingPrice(hours) {
     const ratePerHour = 5;
     let total = hours * ratePerHour;
@@ -96,6 +99,11 @@ function calculateParkingPrice(hours) {
     <p>
         Как говорится в нашей миссии:
         <q cite="https://www.autocar.by/mission">Ваш автомобиль — наша забота</q>.
+    </p>
+    <p>
+        Цитата на английском: <q lang="en">To be or not to be</q>.<br>
+        Цитата на немецком: <q lang="de">Der Mensch, versuche die Gotter nicht</q>.<br>
+        Цитата на французском: <q lang="fr">Ce que femme veut, Dieu le veut</q>.
     </p>
 
     <h3 id="download">📥 Скачать документы</h3>
@@ -118,46 +126,27 @@ function calculateParkingPrice(hours) {
                 <span itemprop="streetAddress">ул. Парковая, д. 1</span>
             </span>
         </p>
-        <p>
-            Телефон: <span itemprop="telephone">+375 (29) 111-11-11</span>
-        </p>
-        <p>
-            Email: <span itemprop="email">info@autocar.by</span>
-        </p>
-        <p>
-            Сайт: <a href="https://www.autocar.by" itemprop="url">www.autocar.by</a>
-        </p>
+        <p>Телефон: <span itemprop="telephone">+375 (29) 111-11-11</span></p>
+        <p>Email: <span itemprop="email">info@autocar.by</span></p>
+        <p>Сайт: <a href="https://www.autocar.by" itemprop="url">www.autocar.by</a></p>
     </div>
 
     <h3>Демонстрация глобальных атрибутов</h3>
     
     <p id="global-id">1. <strong>id</strong> — уникальный идентификатор элемента</p>
-    
     <p class="global-class">2. <strong>class</strong> — класс для CSS/JS</p>
-    
     <p style="color:#1a4a6e;">3. <strong>style</strong> — inline-стили</p>
-    
     <p title="Это всплывающая подсказка!">4. <strong>title</strong> — наведите курсор</p>
-    
     <p lang="be">5. <strong>lang</strong> — гэта тэкст на беларускай мове</p>
-    
     <p dir="rtl">6. <strong>dir</strong> — текст справа налево (עברית)</p>
-    
     <p hidden>7. <strong>hidden</strong> — этот текст скрыт</p>
     <p><em>(элемент с hidden не отображается)</em></p>
-    
     <p tabindex="1">8. <strong>tabindex</strong> — этот элемент доступен по Tab</p>
-    
     <p accesskey="a">9. <strong>accesskey</strong> — нажмите Alt+A для фокуса</p>
-    
     <p contenteditable="true">10. <strong>contenteditable</strong> — этот текст можно редактировать (кликните)</p>
-    
     <p spellcheck="true" contenteditable="true">11. <strong>spellcheck</strong> — проверка орфографии (начните печатать с ошибкой)</p>
-    
     <p translate="no">12. <strong>translate</strong> — этот текст не переводится (AutoCar)</p>
-    
     <p data-company="AutoCar" data-year="2020">13. <strong>data-*</strong> — пользовательские данные (data-company, data-year)</p>
-    
     <p draggable="true">14. <strong>draggable</strong> — этот текст можно перетащить</p>
 
     <h3 id="history">📜 История компании по годам</h3>
@@ -172,15 +161,17 @@ function calculateParkingPrice(hours) {
     </ul>
 
     <h3 id="requisites">🏦 Реквизиты</h3>
-    <pre style="background:#f5f5f5; padding:15px; border-radius:6px; white-space:pre-wrap; font-family:inherit;">
+    <pre class="requisites">
 {{ info.requisites }}
     </pre>
 
     <h3 id="certificate">📄 Сертификат</h3>
-    <pre
-        style="background:#f5f5f5; padding:15px; border-radius:6px; white-space:pre-wrap; font-family:inherit; border:2px solid #1a4a6e;">
+    <div class="certificate">
+        <h3>СЕРТИФИКАТ</h3>
+        <pre class="certificate-text">
 {{ info.certificate|default:"Сертификат ещё не добавлен." }}
-    </pre>
+        </pre>
+    </div>
 
     {% else %}
     <p>Информация о компании временно отсутствует.</p>
@@ -188,4 +179,4 @@ function calculateParkingPrice(hours) {
 </div>
 
 <a href="{% url 'home' %}" class="btn">На главную</a>
-{% endblock %}ы
+{% endblock %}

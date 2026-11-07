@@ -3,7 +3,7 @@
 
 {% block content %}
 <section id="main-content">
-    <h1>Автостоянка AutoCar</h1>
+    <h1 class="article-title">Автостоянка AutoCar</h1>
 
     <div id="banner">
         <figure>
@@ -12,44 +12,48 @@
             <figcaption>Надёжное хранение вашего автомобиля 24/7</figcaption>
         </figure>
         <div style="display:flex; gap:10px; margin-top:10px; flex-wrap:wrap;">
-            <!-- Баннер 2 -->
             <picture style="flex:1; min-width:100px;">
-                <source media="(max-width: 600px)" 
-                        srcset="{% static 'adapt.jpg' %}">
-                <source media="(min-width: 601px)" 
-                        srcset="{% static 'banner2.jpg' %}">
-                <img src="{% static 'banner2.jpg' %}" 
-                    alt="Баннер 2"
+                <source media="(max-width: 600px)" srcset="{% static 'adapt.jpg' %}">
+                <source media="(min-width: 601px)" srcset="{% static 'banner2.jpg' %}">
+                <img src="{% static 'banner2.jpg' %}" alt="Баннер 2"
                     style="width:100%; height:100px; object-fit:cover;">
             </picture>
-
-            <!-- Баннер 3 -->
             <picture style="flex:1; min-width:100px;">
-                <source media="(max-width: 600px)" 
-                        srcset="{% static 'adapt.jpg' %}">
-                <source media="(min-width: 601px)" 
-                        srcset="{% static 'banner3.jpg' %}">
-                <img src="{% static 'banner3.jpg' %}" 
-                    alt="Баннер 3"
+                <source media="(max-width: 600px)" srcset="{% static 'adapt.jpg' %}">
+                <source media="(min-width: 601px)" srcset="{% static 'banner3.jpg' %}">
+                <img src="{% static 'banner3.jpg' %}" alt="Баннер 3"
                     style="width:100%; height:100px; object-fit:cover;">
             </picture>
-
-            <!-- Баннер 4 -->
             <picture style="flex:1; min-width:100px;">
-                <source media="(max-width: 600px)" 
-                        srcset="{% static 'adapt.jpg' %}">
-                <source media="(min-width: 601px)" 
-                        srcset="{% static 'banner4.jpg' %}">
-                <img src="{% static 'banner4.jpg' %}" 
-                    alt="Баннер 4"
+                <source media="(max-width: 600px)" srcset="{% static 'adapt.jpg' %}">
+                <source media="(min-width: 601px)" srcset="{% static 'banner4.jpg' %}">
+                <img src="{% static 'banner4.jpg' %}" alt="Баннер 4"
                     style="width:100%; height:100px; object-fit:cover;">
             </picture>
         </div>
     </div>
 
+    <!-- ===== АНИМАЦИЯ ===== -->
+    <section class="car-animation">
+        <!-- Название СВЕРХУ, вне машины -->
+        <div class="car-logo">AutoCar</div>
+    
+        <!-- Машина -->
+        <div class="car">
+            <div class="car-body">
+                <div class="car-cabin"></div>
+                <div class="car-window"></div>
+                <div class="wheel wheel-back"></div>
+                <div class="wheel wheel-front"></div>
+                <div class="headlight"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== КАТАЛОГ (CSS GRID) ===== -->
     <section id="catalog">
         <h2>Наши услуги</h2>
-        <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:15px;">
+        <div class="catalog-grid">
             {% for service in services %}
             <article class="card">
                 {% if service.image %}
@@ -66,14 +70,15 @@
             {% endfor %}
         </div>
     </section>
-
-    <!-- Последняя новость -->
-    <section id="latest-news">
+    
+    <!-- ===== ПОСЛЕДНЯЯ НОВОСТЬ (position) ===== -->
+    <section id="latest-news" class="latest-news">
         <h2>Последняя новость</h2>
-        <div class="card">
+        <div class="card latest-news-card">
+            <span class="news-icon">📰</span>
             {% if latest_news %}
             <h3>{{ latest_news.title }}</h3>
-            <p>{{ latest_news.short_content }}</p>
+            <p class="news-short">{{ latest_news.short_content }}</p>
             <time datetime="{{ latest_news.created_at|date:'Y-m-d' }}">
                 {{ latest_news.created_at|date:'d/m/Y' }}
             </time>
@@ -84,17 +89,20 @@
         </div>
     </section>
 
+    <!-- ===== ПАРТНЁРЫ (круглые блоки) ===== -->
     <section id="partners">
         <h2>Наши партнёры</h2>
-        <ul style="list-style:none; display:flex; gap:20px; flex-wrap:wrap;">
+        <ul class="partners-grid">
             {% for partner in partners %}
             <li>
                 <a href="{{ partner.website }}" target="_blank" rel="noopener noreferrer">
-                    {% if partner.logo %}
-                    <img src="{{ partner.logo.url }}" alt="{{ partner.name }}" style="height:60px;">
-                    {% else %}
-                    <strong>{{ partner.name }}</strong>
-                    {% endif %}
+                    <div class="partner-circle">
+                        {% if partner.logo %}
+                        <img src="{{ partner.logo.url }}" alt="{{ partner.name }}">
+                        {% else %}
+                        <strong>{{ partner.name }}</strong>
+                        {% endif %}
+                    </div>
                 </a>
             </li>
             {% empty %}

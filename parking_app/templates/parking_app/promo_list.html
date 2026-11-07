@@ -3,7 +3,7 @@
 {% block content %}
 <h1>Промокоды и купоны</h1>
 
-<table border="1" style="width:100%; border-collapse:collapse;" bordercolor="black">
+<table class="promo-table">
     <caption>Список промокодов</caption>
     <thead>
         <tr>
@@ -20,24 +20,32 @@
     </thead>
     <tbody>
         {% for promo in active %}
-            <tr>
-                <td headers="col-num">{{ forloop.counter }}</td>
-                <td headers="col-code"><strong>{{ promo.code }}</strong></td>
-                <td headers="col-discount">{{ promo.discount_percent }}%</td>
-                <td headers="col-from">{{ promo.valid_from|date:'d/m/Y' }}</td>
-                <td headers="col-to">{{ promo.valid_to|date:'d/m/Y' }}</td>
-                <td headers="col-status" style="color:green;">✅ Действует</td>
-            </tr>
+        <tr class="promo-active">
+            <td headers="col-num">{{ forloop.counter }}</td>
+            <td headers="col-code"><strong>{{ promo.code }}</strong></td>
+            <td headers="col-discount">{{ promo.discount_percent }}%</td>
+            <td headers="col-from">{{ promo.valid_from|date:'d/m/Y' }}</td>
+            <td headers="col-to">{{ promo.valid_to|date:'d/m/Y' }}</td>
+            <td headers="col-status" class="status-active">✅ Действует</td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="6">Нет действующих промокодов.</td>
+        </tr>
         {% endfor %}
         {% for promo in archived %}
-            <tr>
-                <td headers="col-num">{{ forloop.counter|add:active.count }}</td>
-                <td headers="col-code"><s>{{ promo.code }}</s></td>
-                <td headers="col-discount">{{ promo.discount_percent }}%</td>
-                <td headers="col-from">{{ promo.valid_from|date:'d/m/Y' }}</td>
-                <td headers="col-to">{{ promo.valid_to|date:'d/m/Y' }}</td>
-                <td headers="col-status" style="color:gray;">📦 Архив</td>
-            </tr>
+        <tr class="promo-archived">
+            <td headers="col-num">{{ forloop.counter|add:active.count }}</td>
+            <td headers="col-code"><s>{{ promo.code }}</s></td>
+            <td headers="col-discount">{{ promo.discount_percent }}%</td>
+            <td headers="col-from">{{ promo.valid_from|date:'d/m/Y' }}</td>
+            <td headers="col-to">{{ promo.valid_to|date:'d/m/Y' }}</td>
+            <td headers="col-status" class="status-archived">📦 Архив</td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="6">Нет архивных промокодов.</td>
+        </tr>
         {% endfor %}
     </tbody>
     <tfoot>
@@ -48,4 +56,6 @@
         </tr>
     </tfoot>
 </table>
+
+<a href="{% url 'home' %}" class="btn">На главную</a>
 {% endblock %}

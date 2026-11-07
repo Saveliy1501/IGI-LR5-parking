@@ -2,18 +2,22 @@
 
 {% block content %}
 <h1>Контакты</h1>
-{% for contact in contacts %}
-    <div class="card">
-        <h3>{{ contact.full_name }}</h3>
+<div class="contacts-flex">
+    {% for contact in contacts %}
+    <div class="contact-card">
         {% if contact.photo %}
-            <img src="{{ contact.photo.url }}" alt="{{ contact.full_name }}" style="max-width: 50%;">
+        <img src="{{ contact.photo.url }}" alt="{{ contact.full_name }}">
+        {% else %}
+        <img src="https://i.pravatar.cc/150?u={{ contact.id }}" alt="{{ contact.full_name }}">
         {% endif %}
-        <p>Должность: {{ contact.position }}</p>
-        <p>Телефон: {{ contact.phone }}</p>
-        <p>Email: {{ contact.email }}</p>
+        <h3>{{ contact.full_name }}</h3>
+        <p><strong>{{ contact.position }}</strong></p>
+        <p>📞 {{ contact.phone }}</p>
+        <p>✉️ <a href="mailto:{{ contact.email }}">{{ contact.email }}</a></p>
         <p>{{ contact.description }}</p>
     </div>
-{% empty %}
+    {% empty %}
     <p>Сотрудников пока нет.</p>
-{% endfor %}
+    {% endfor %}
+</div>
 {% endblock %}
