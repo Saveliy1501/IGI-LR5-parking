@@ -2,7 +2,7 @@ from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth import login, logout
 from django.contrib.auth.forms import AuthenticationForm
 from django.contrib.auth.decorators import login_required
-from .models import Car, ParkingSpot, Invoice, News, Term, Contact, Vacancy, Review, PromoCode, CompanyInfo, Client, Payment, Income, Service, Partner, CartItem
+from .models import Car, ParkingSpot, Invoice, News, Term, Contact, Vacancy, Review, PromoCode, CompanyInfo, Client, Payment, Income, Service, Partner, CartItem, SliderSettings
 from datetime import datetime
 from .forms import ClientRegistrationForm
 from django.db.models import Sum, Count
@@ -20,6 +20,8 @@ import io
 import base64
 from django.db.models import Sum
 from django.contrib import messages
+from django.http import JsonResponse
+import json
 
 
 logger = logging.getLogger(__name__)
@@ -28,12 +30,13 @@ logger = logging.getLogger(__name__)
 def home(request):
     """Главная страница"""
     latest_news = News.objects.first()
-    services = Service.objects.filter(is_available=True)[:6]  # первые 6 услуг
+    services = Service.objects.filter(is_available=True)  # пагинация на клиенте (JS)
     partners = Partner.objects.all()
     return render(request, 'parking_app/home.html', {
         'latest_news': latest_news,
         'services': services,
         'partners': partners,
+        'slider_settings': SliderSettings.load().to_dict(),
     })
 
 
@@ -517,3 +520,64 @@ def checkout_view(request):
 def privacy_policy(request):
     """Политика конфиденциальности"""
     return render(request, 'parking_app/privacy.html')
+
+# ============================================
+# ЛР3 (JS)
+# ============================================
+
+def employees_table(request):
+    """Таблица сотрудников (данные подгружаются JS с /api/contacts/)"""
+    return render(request, 'parking_app/employees_table.html')
+
+
+def api_contacts(request):
+    """JSON со списком сотрудников из таблицы Контакты"""
+    data = []
+    for c in Contact.objects.all().order_by('id'):
+        data.append({
+            'id': c.id,
+            'full_name': c.full_name,
+            'position': c.position,
+            'description': c.description,
+            'phone': c.phone,
+            'email': c.email,
+            'photo': c.photo.url if c.photo else f'https://i.pravatar.cc/150?u={c.id}',
+        })
+    return JsonResponse({'contacts': data})
+
+
+def api_slider_settings(request):
+    """GET — текущие настройки слайдера, POST — сохранение (только администратор)"""
+    settings_obj = SliderSettings.load()
+    if request.method == 'POST':
+        if not request.user.is_superuser:
+            return JsonResponse({'error': 'Только администратор может менять настройки'}, status=403)
+        try:
+            payload = json.loads(request.body)
+            delay = int(payload.get('delay', settings_obj.delay))
+        except (ValueError, TypeError):
+            return JsonResponse({'error': 'Некорректные данные'}, status=400)
+        if delay < 1 or delay > 60:
+            return JsonResponse({'error': 'Задержка должна быть от 1 до 60 секунд'}, status=400)
+        settings_obj.delay = delay
+        for key, field in (('loop', 'loop'), ('navs', 'navs'), ('pags', 'pags'),
+                           ('auto', 'auto'), ('stopMouseHover', 'stop_mouse_hover')):
+            if key in payload:
+                setattr(settings_obj, field, bool(payload[key]))
+        settings_obj.save()
+        logger.info(f'Администратор {request.user.username} изменил настройки слайдера: {settings_obj.to_dict()}')
+    return JsonResponse(settings_obj.to_dict())
+
+
+def js_lab(request):
+    """Отдельная страница для заданий по JS, не связанных с интерактивностью сайта"""
+    impls = [
+        ('proto', 'Вариант 1. Функциональный стиль — прототипное наследование'),
+        ('class', 'Вариант 2. Конструкция class / extends'),
+    ]
+    return render(request, 'parking_app/js_lab.html', {'impls': impls})
+
+
+def how_it_works(request):
+    """Как работает стоянка — анимация при скроллинге"""
+    return render(request, 'parking_app/how_it_works.html')

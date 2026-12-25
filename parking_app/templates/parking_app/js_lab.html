@@ -1,0 +1,145 @@
+{% extends 'parking_app/base.html' %}
+{% load static %}
+
+{% block title %}JS-лаборатория — AutoCar{% endblock %}
+
+{% block content %}
+<h1>JS-лаборатория</h1>
+<p class="page-lead">Задания по изучению возможностей JavaScript, не связанные с интерактивностью сайта.</p>
+
+<nav class="lab-toc" aria-label="Разделы">
+    <a href="#lab-age">Возраст</a>
+    <a href="#lab-classes">Классы и прототипы</a>
+    <a href="#lab-api">Web API</a>
+    <a href="#lab-chart">Chart.js</a>
+</nav>
+
+<!-- ===== Задание 7 ===== -->
+<section class="card lab-section" id="lab-age">
+    <h2>🎂 Проверка возраста</h2>
+    <p>При первом посещении сайт запрашивает дату рождения. Рассчитывается количество полных лет; совершеннолетним
+        сообщается день недели даты рождения, несовершеннолетним выводится предупреждение о необходимости
+        разрешения родителей.</p>
+    <button type="button" class="btn" data-open-age-check>Ввести дату рождения</button>
+</section>
+
+<!-- ===== Задание 8 ===== -->
+<section class="card lab-section" id="lab-classes">
+    <h2>📒 Телефонный справочник сотрудников</h2>
+    <p><strong>Вариант 5.</strong> Дан массив объектов, содержащий номера телефонов сотрудников учреждения: фамилия,
+        инициалы и номер телефона. Найти телефон сотрудника по его фамилии и инициалам.</p>
+    <p>Базовый класс <code>Person</code> (фамилия, инициалы) и наследник <code>Employee</code>
+        (добавляет телефон и отдел). Реализовано два варианта:</p>
+
+    <div class="lab-tabs" role="tablist">
+        <button type="button" class="lab-tab is-active" role="tab" aria-selected="true" data-tab="proto">1) Прототипное наследование</button>
+        <button type="button" class="lab-tab" role="tab" aria-selected="false" data-tab="class">2) class / extends</button>
+    </div>
+
+    {% for impl, title in impls %}
+    <div class="phonebook" data-impl="{{ impl }}" role="tabpanel" {% if not forloop.first %}hidden{% endif %}>
+        <h3>{{ title }}</h3>
+        <div class="phonebook__grid">
+            <form class="phonebook__form" data-role="add">
+                <fieldset>
+                    <legend>Добавить сотрудника</legend>
+                    <label>Фамилия <input name="surname" required placeholder="Иванов"></label>
+                    <label>Инициалы <input name="initials" required placeholder="И.И." maxlength="6"></label>
+                    <label>Телефон <input name="phone" type="tel" required placeholder="+375 (29) 111-22-33"></label>
+                    <label>Отдел <input name="department" required placeholder="Охрана"></label>
+                    <button type="submit" class="btn btn-success">Добавить</button>
+                    <output class="phonebook__msg" data-role="add-msg"></output>
+                </fieldset>
+            </form>
+
+            <form class="phonebook__form" data-role="search">
+                <fieldset>
+                    <legend>Найти телефон</legend>
+                    <label>Фамилия <input name="surname" required placeholder="Иванов"></label>
+                    <label>Инициалы <input name="initials" required placeholder="И.И." maxlength="6"></label>
+                    <button type="submit" class="btn">Найти</button>
+                </fieldset>
+                <div class="phonebook__result" data-role="result" aria-live="polite"></div>
+            </form>
+        </div>
+        <div class="phonebook__list" data-role="list"></div>
+    </div>
+    {% endfor %}
+</section>
+
+<!-- ===== Задание 9 ===== -->
+<section class="card lab-section" id="lab-api">
+    <h2>🛰 Дополнительные Web API</h2>
+    <div class="api-grid">
+        <article class="api-card">
+            <h3>📍 Геолокация</h3>
+            <p>Определим ваше местоположение и расстояние до автостоянки AutoCar.</p>
+            <button type="button" class="btn" id="geo-btn">Определить</button>
+            <div class="api-out" id="geo-out"></div>
+        </article>
+
+        <article class="api-card">
+            <h3>🔊 Синтез речи</h3>
+            <label for="speech-text">Текст:</label>
+            <textarea id="speech-text" rows="3">Добро пожаловать на автостоянку AutoCar! Свободные места есть.</textarea>
+            <label for="speech-voice">Голос:</label>
+            <select id="speech-voice"></select>
+            <label for="speech-rate">Скорость: <span id="speech-rate-val">1</span></label>
+            <input type="range" id="speech-rate" min="0.5" max="2" step="0.1" value="1">
+            <div class="api-buttons">
+                <button type="button" class="btn" id="speech-play">▶ Озвучить</button>
+                <button type="button" class="btn btn-danger" id="speech-stop">■ Стоп</button>
+            </div>
+            <div class="api-out" id="speech-out"></div>
+        </article>
+
+        <article class="api-card">
+            <h3>🔋 Батарея</h3>
+            <div class="battery" aria-hidden="true">
+                <div class="battery__level" id="battery-level"></div>
+            </div>
+            <div class="api-out" id="battery-out">Получение данных…</div>
+        </article>
+    </div>
+</section>
+
+<!-- ===== Задание 10 ===== -->
+<section class="card lab-section" id="lab-chart">
+    <h2>📈 Разложение eˣ в ряд (Chart.js)</h2>
+    <p><strong>Вариант 5.</strong> eˣ = Σ xⁿ / n! = 1 + x + x²/2 + x³/6 + …</p>
+    <form class="chart-form" id="chart-form">
+        <label>x от <input type="number" name="from" step="any" required></label>
+        <label>x до <input type="number" name="to" step="any" required></label>
+        <label>Шаг <input type="number" name="step" step="any" min="0.01" required></label>
+        <label>Точность eps <input type="number" name="eps" step="any" min="1e-12" value="0.001" required></label>
+        <label class="chart-form__flag"><input type="checkbox" name="animate" checked> Анимировать построение</label>
+        <div class="chart-form__buttons">
+            <button type="submit" class="btn">Построить</button>
+            <button type="button" class="btn btn-success" id="chart-save">💾 Сохранить PNG</button>
+        </div>
+    </form>
+    <p class="chart-formula" id="chart-formula"></p>
+    <div class="chart-box">
+        <canvas id="series-chart" aria-label="График функции и её разложения в ряд" role="img"></canvas>
+    </div>
+    <div class="chart-table-wrap">
+        <table class="chart-table" id="chart-table">
+            <caption>Значения функции и её разложения в ряд</caption>
+            <thead>
+                <tr><th scope="col">x</th><th scope="col">n</th><th scope="col">F(x)</th><th scope="col">Math F(x)</th><th scope="col">eps</th></tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+    </div>
+    <p class="chart-note">Здесь x — значение аргумента, F(x) — значение функции (сумма ряда), n — количество
+        просуммированных членов ряда, Math F(x) — значение функции, вычисленное с помощью объекта Math.</p>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-annotation@3.0.1/dist/chartjs-plugin-annotation.min.js"></script>
+<script src="{% static 'js/lab-phonebook.js' %}"></script>
+<script src="{% static 'js/lab-api.js' %}"></script>
+<script src="{% static 'js/lab-chart.js' %}"></script>
+{% endblock %}

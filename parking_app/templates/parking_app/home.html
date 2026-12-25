@@ -5,33 +5,50 @@
 <section id="main-content">
     <h1 class="article-title">Автостоянка AutoCar</h1>
 
-    <div id="banner">
-        <figure>
-            <img src="{% static 'banner1.jpg' %}" alt="Баннер автостоянки"
-                style="width:100%; max-height:300px; object-fit:cover;">
-            <figcaption>Надёжное хранение вашего автомобиля 24/7</figcaption>
-        </figure>
-        <div style="display:flex; gap:10px; margin-top:10px; flex-wrap:wrap;">
-            <picture style="flex:1; min-width:100px;">
-                <source media="(max-width: 600px)" srcset="{% static 'adapt.jpg' %}">
-                <source media="(min-width: 601px)" srcset="{% static 'banner2.jpg' %}">
-                <img src="{% static 'banner2.jpg' %}" alt="Баннер 2"
-                    style="width:100%; height:100px; object-fit:cover;">
-            </picture>
-            <picture style="flex:1; min-width:100px;">
-                <source media="(max-width: 600px)" srcset="{% static 'adapt.jpg' %}">
-                <source media="(min-width: 601px)" srcset="{% static 'banner3.jpg' %}">
-                <img src="{% static 'banner3.jpg' %}" alt="Баннер 3"
-                    style="width:100%; height:100px; object-fit:cover;">
-            </picture>
-            <picture style="flex:1; min-width:100px;">
-                <source media="(max-width: 600px)" srcset="{% static 'adapt.jpg' %}">
-                <source media="(min-width: 601px)" srcset="{% static 'banner4.jpg' %}">
-                <img src="{% static 'banner4.jpg' %}" alt="Баннер 4"
-                    style="width:100%; height:100px; object-fit:cover;">
-            </picture>
+    <!-- ===== СЛАЙДЕР (ЛР3, задание 1) ===== -->
+    <section id="banner" aria-label="Реклама AutoCar">
+        <div class="slider" id="main-slider">
+            <a class="slider__slide" href="{% url 'about' %}">
+                <img src="{% static 'banner1.jpg' %}" alt="Охраняемая автостоянка AutoCar">
+                <span class="slider__caption">Надёжное хранение вашего автомобиля 24/7</span>
+            </a>
+            <a class="slider__slide" href="{% url 'news_list' %}">
+                <img src="{% static 'banner2.jpg' %}" alt="Новости автостоянки">
+                <span class="slider__caption">Новая парковка на 200 мест — читайте в новостях</span>
+            </a>
+            <a class="slider__slide" href="{% url 'promocodes' %}">
+                <img src="{% static 'banner3.jpg' %}" alt="Скидки и промокоды">
+                <span class="slider__caption">Скидки до 15% по промокодам</span>
+            </a>
+            <a class="slider__slide" href="{% url 'reviews' %}">
+                <img src="{% static 'banner4.jpg' %}" alt="Отзывы клиентов">
+                <span class="slider__caption">Нам доверяют — отзывы наших клиентов</span>
+            </a>
         </div>
-    </div>
+        {{ slider_settings|json_script:"slider-settings-data" }}
+
+        {% if user.is_superuser %}
+        <form class="slider-admin card" id="slider-admin-form" action="{% url 'api_slider_settings' %}">
+            {% csrf_token %}
+            <fieldset>
+                <legend>⚙️ Настройки слайдера (администратор)</legend>
+                <label class="slider-admin__delay">
+                    Время показа слайда, сек:
+                    <input type="number" name="delay" min="1" max="60" step="1" required>
+                </label>
+                <div class="slider-admin__flags">
+                    <label><input type="checkbox" name="loop"> loop — по кругу</label>
+                    <label><input type="checkbox" name="navs"> navs — стрелки</label>
+                    <label><input type="checkbox" name="pags"> pags — пагинация</label>
+                    <label><input type="checkbox" name="auto"> auto — автопрокрутка</label>
+                    <label><input type="checkbox" name="stopMouseHover"> stopMouseHover — пауза при наведении</label>
+                </div>
+                <button type="submit" class="btn btn-success">Сохранить</button>
+                <output class="slider-admin__status"></output>
+            </fieldset>
+        </form>
+        {% endif %}
+    </section>
 
     <!-- ===== АНИМАЦИЯ ===== -->
     <section class="car-animation">
@@ -53,22 +70,34 @@
     <!-- ===== КАТАЛОГ (CSS GRID) ===== -->
     <section id="catalog">
         <h2>Наши услуги</h2>
-        <div class="catalog-grid">
+        <div class="catalog-toolbar">
+            <label for="catalog-per-page">Показывать по:</label>
+            <select id="catalog-per-page">
+                <option value="3" selected>3</option>
+                <option value="6">6</option>
+                <option value="9">9</option>
+                <option value="all">все</option>
+            </select>
+            <span class="catalog-total">Всего услуг: {{ services|length }}</span>
+        </div>
+        <div class="catalog-grid" id="catalog-grid">
             {% for service in services %}
-            <article class="card">
+            <article class="card catalog-item tilt">
                 {% if service.image %}
-                <img src="{{ service.image.url }}" alt="{{ service.name }}"
-                    style="width:100%; height:150px; object-fit:cover;">
+                <div class="card-media">
+                    <img src="{{ service.image.url }}" alt="{{ service.name }}" data-depth="18">
+                </div>
                 {% endif %}
-                <h3>{{ service.name }}</h3>
+                <h3 data-depth="30">{{ service.name }}</h3>
                 <p>{{ service.description|truncatechars:100 }}</p>
                 <p><strong>{{ service.price }} руб.</strong></p>
-                <a href="{% url 'service_detail' service.id %}" class="btn">Подробнее</a>
+                <a href="{% url 'service_detail' service.id %}" class="btn" data-depth="40">Подробнее</a>
             </article>
             {% empty %}
             <p>Услуги временно недоступны.</p>
             {% endfor %}
         </div>
+        <nav class="pagination" id="catalog-pager" aria-label="Страницы каталога" hidden></nav>
     </section>
     
     <!-- ===== ПОСЛЕДНЯЯ НОВОСТЬ (position) ===== -->
@@ -111,4 +140,9 @@
         </ul>
     </section>
 </section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{% static 'js/slider.js' %}"></script>
+<script src="{% static 'js/catalog.js' %}"></script>
 {% endblock %}

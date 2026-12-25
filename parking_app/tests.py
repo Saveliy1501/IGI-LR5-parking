@@ -488,3 +488,97 @@ class FormTests(TestCase):
         }
         form = ClientRegistrationForm(data=form_data)
         self.assertFalse(form.is_valid())
+
+# ============================================================
+# ТЕСТЫ ЛР3 (страницы и API для JS)
+# ============================================================
+
+import json
+from .models import SliderSettings, Service
+
+
+class Lab3PagesTest(TestCase):
+    """Новые страницы ЛР3 открываются"""
+
+    def test_pages_status_code(self):
+        for name in ['employees_table', 'js_lab', 'how_it_works', 'calendar', 'home']:
+            with self.subTest(page=name):
+                response = self.client.get(reverse(name))
+                self.assertEqual(response.status_code, 200)
+
+    def test_base_has_theme_switch_and_preloader(self):
+        response = self.client.get(reverse('home'))
+        self.assertContains(response, 'id="theme-toggle"')
+        self.assertContains(response, 'id="preloader"')
+        self.assertContains(response, 'js/common.js')
+
+    def test_home_shows_slider_and_all_services(self):
+        for i in range(10):
+            Service.objects.create(name=f'Услуга {i}', description='Описание', price=10)
+        response = self.client.get(reverse('home'))
+        self.assertContains(response, 'id="main-slider"')
+        self.assertContains(response, 'slider-settings-data')
+        self.assertEqual(response.content.decode().count('catalog-item'), 10)
+
+    def test_slider_admin_form_only_for_superuser(self):
+        response = self.client.get(reverse('home'))
+        self.assertNotContains(response, 'id="slider-admin-form"')
+        User.objects.create_superuser('admin', 'a@a.by', 'pass12345')
+        self.client.login(username='admin', password='pass12345')
+        response = self.client.get(reverse('home'))
+        self.assertContains(response, 'id="slider-admin-form"')
+
+
+class ContactsApiTest(TestCase):
+    """JSON со списком сотрудников"""
+
+    def test_api_returns_contacts(self):
+        for i in range(10):
+            Contact.objects.create(full_name=f'Сотрудник {i}', position='Охранник', phone='+375 (29) 111-22-33',
+                                   email=f'e{i}@autocar.by', description='Охрана территории')
+        response = self.client.get(reverse('api_contacts'))
+        self.assertEqual(response.status_code, 200)
+        data = response.json()['contacts']
+        self.assertEqual(len(data), 10)
+        self.assertEqual(set(data[0]), {'id', 'full_name', 'position', 'description', 'phone', 'email', 'photo'})
+        self.assertTrue(data[0]['photo'])
+
+
+class SliderSettingsApiTest(TestCase):
+    """Настройки слайдера: читать могут все, менять — только администратор"""
+
+    def setUp(self):
+        self.url = reverse('api_slider_settings')
+        User.objects.create_superuser('admin', 'a@a.by', 'pass12345')
+        User.objects.create_user('user', 'u@a.by', 'pass12345')
+
+    def post(self, payload):
+        return self.client.post(self.url, data=json.dumps(payload), content_type='application/json')
+
+    def test_get_defaults(self):
+        data = self.client.get(self.url).json()
+        self.assertEqual(data['delay'], 5)
+        self.assertTrue(data['loop'])
+        self.assertIn('stopMouseHover', data)
+
+    def test_anonymous_and_regular_user_cannot_change(self):
+        self.assertEqual(self.post({'delay': 3}).status_code, 403)
+        self.client.login(username='user', password='pass12345')
+        self.assertEqual(self.post({'delay': 3}).status_code, 403)
+        self.assertEqual(SliderSettings.load().delay, 5)
+
+    def test_admin_changes_settings(self):
+        self.client.login(username='admin', password='pass12345')
+        response = self.post({'delay': 8, 'loop': False, 'stopMouseHover': False})
+        self.assertEqual(response.status_code, 200)
+        settings_obj = SliderSettings.load()
+        self.assertEqual(settings_obj.delay, 8)
+        self.assertFalse(settings_obj.loop)
+        self.assertFalse(settings_obj.stop_mouse_hover)
+        self.assertTrue(settings_obj.navs)
+
+    def test_admin_invalid_delay(self):
+        self.client.login(username='admin', password='pass12345')
+        self.assertEqual(self.post({'delay': 0}).status_code, 400)
+        self.assertEqual(self.post({'delay': 'abc'}).status_code, 400)
+        self.assertEqual(SliderSettings.load().delay, 5)

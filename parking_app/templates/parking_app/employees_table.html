@@ -1,0 +1,102 @@
+{% extends 'parking_app/base.html' %}
+{% load static %}
+
+{% block title %}Сотрудники — AutoCar{% endblock %}
+
+{% block content %}
+<h1>Сотрудники автостоянки</h1>
+<p class="page-lead">Данные загружаются с сервера из таблицы «Контакты». Нажмите на заголовок столбца для сортировки, на строку — для просмотра подробностей.</p>
+
+<section class="emp" id="employees">
+    <!-- Панель инструментов -->
+    <div class="emp-toolbar">
+        <button type="button" class="btn btn-success" id="emp-add-toggle" aria-expanded="false" aria-controls="emp-add-form">
+            ➕ Добавить
+        </button>
+
+        <form class="emp-search" id="emp-search" role="search">
+            <label for="emp-filter" class="visually-hidden">Фильтр</label>
+            <input type="search" id="emp-filter" placeholder="Введите текст для поиска…">
+            <button type="submit" class="btn">🔍 Найти</button>
+            <button type="button" class="btn btn-warning" id="emp-filter-reset">Сбросить</button>
+        </form>
+    </div>
+
+    <!-- Выпадающая форма добавления -->
+    <form class="emp-form card" id="emp-add-form" hidden novalidate>
+        <h2>Новый сотрудник</h2>
+        <div class="emp-form__grid">
+            <div class="emp-form__field">
+                <label for="f-name">ФИО</label>
+                <input type="text" id="f-name" name="full_name" placeholder="Фамилия Имя Отчество" required>
+            </div>
+            <div class="emp-form__field">
+                <label for="f-position">Должность</label>
+                <input type="text" id="f-position" name="position" placeholder="Например: Охранник" required>
+            </div>
+            <div class="emp-form__field emp-form__field--wide">
+                <label for="f-description">Описание выполняемых работ</label>
+                <textarea id="f-description" name="description" rows="2" placeholder="Чем занимается сотрудник" required></textarea>
+            </div>
+            <div class="emp-form__field">
+                <label for="f-photo">Фото</label>
+                <input type="file" id="f-photo" name="photo" accept="image/*" required>
+            </div>
+            <div class="emp-form__field">
+                <label for="f-phone">Телефон</label>
+                <input type="tel" id="f-phone" name="phone" placeholder="+375 (29) 111-22-33" required>
+            </div>
+            <div class="emp-form__field">
+                <label for="f-email">Почта</label>
+                <input type="email" id="f-email" name="email" placeholder="name@autocar.by" required>
+            </div>
+            <div class="emp-form__field">
+                <label for="f-url">Страница сотрудника (URL)</label>
+                <input type="text" id="f-url" name="url" placeholder="http://site.ru/index.php" required>
+            </div>
+        </div>
+        <button type="submit" class="btn btn-success" id="emp-add-submit" disabled>Добавить в таблицу</button>
+        <div class="emp-form__result" id="emp-form-result" aria-live="polite"></div>
+    </form>
+
+    <!-- Таблица -->
+    <div class="emp-table-wrap">
+        <table class="emp-table" id="emp-table">
+            <caption>Сотрудники AutoCar <span class="emp-sort-info" id="emp-sort-info"></span></caption>
+            <thead>
+                <tr>
+                    <th scope="col" class="emp-col-check">
+                        <input type="checkbox" id="emp-check-all" title="Выбрать всех на странице" aria-label="Выбрать всех на странице">
+                    </th>
+                    <th scope="col">Фото</th>
+                    <th scope="col" class="sortable" data-key="full_name" tabindex="0">ФИО <span class="sort-arrow"></span></th>
+                    <th scope="col" class="sortable" data-key="position" tabindex="0">Должность <span class="sort-arrow"></span></th>
+                    <th scope="col" class="sortable" data-key="description" tabindex="0">Описание работ <span class="sort-arrow"></span></th>
+                    <th scope="col" class="sortable" data-key="phone" tabindex="0">Телефон <span class="sort-arrow"></span></th>
+                    <th scope="col" class="sortable" data-key="email" tabindex="0">Почта <span class="sort-arrow"></span></th>
+                </tr>
+            </thead>
+            <tbody id="emp-tbody">
+                <tr><td colspan="7" class="emp-empty">Загрузка данных…</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <nav id="emp-pager" aria-label="Страницы таблицы" hidden></nav>
+
+    <div class="emp-actions">
+        <span id="emp-selected-count">Выбрано: 0</span>
+        <button type="button" class="btn btn-warning" id="emp-bonus">🏆 Премировать</button>
+    </div>
+
+    <div class="emp-bonus-text" id="emp-bonus-text" aria-live="polite" hidden></div>
+
+    <!-- Подробности о выбранной строке -->
+    <div class="emp-details card" id="emp-details" hidden></div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{% static 'js/validators.js' %}"></script>
+<script src="{% static 'js/employees-table.js' %}"></script>
+{% endblock %}

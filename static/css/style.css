@@ -1,3 +1,4 @@
+/* БАЗОВЫЕ СТИЛИ */
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
 
@@ -16,6 +17,7 @@ h1, h2, h3, h4 {
     color: #0d2b45;
 }
 
+/* ПРЕЛОАДЕР*/
 
 .preloader {
     position: fixed;
@@ -58,6 +60,7 @@ h1, h2, h3, h4 {
     100% { transform: rotate(0deg); }
 }
 
+/* ШАПКА */
 
 .header {
     background: #0d2b45;
@@ -88,16 +91,18 @@ h1, h2, h3, h4 {
     font-size: 24px;
     font-weight: 700;
     font-family: 'Montserrat', sans-serif;
-    font-kerning: normal; 
+    font-kerning: normal; /* кернинг */
 }
 
 .logo a span { color: #5fc3e4; }
 .logo img { height: 40px; transition: transform 0.3s; }
 
+/* Трансформация логотипа при наведении */
 .logo img:hover {
     transform: rotate(-10deg) scale(1.1);
 }
 
+/* НАВИГАЦИЯ */
 
 .nav-menu { display: flex; flex-wrap: wrap; gap: 4px; }
 
@@ -110,12 +115,14 @@ h1, h2, h3, h4 {
     transition: all 0.3s;
 }
 
+/* Динамическое состояние ссылок */
 .nav-menu a:link { color: rgba(255,255,255,0.85); }
 .nav-menu a:visited { color: rgba(255,255,255,0.7); }
 .nav-menu a:hover { background: rgba(255,255,255,0.15); color: #fff; }
 .nav-menu a:active { background: rgba(255,255,255,0.3); }
 .nav-menu a:focus { outline: 2px solid #5fc3e4; outline-offset: 2px; }
 
+/* Селектор атрибута — классы с определённым значением */
 a[href$="/cart/"] {
     background: rgba(255,215,0,0.2);
 }
@@ -124,11 +131,7 @@ a[href*="statistics"] {
     background: rgba(40,167,69,0.2);
 }
 
-a[href^="mailto:"] {
-    font-weight: 600;
-    border-bottom: 1px dashed currentColor;
-}
-
+/* БЛОК ПОЛЬЗОВАТЕЛЯ */
 
 .user-section {
     display: flex;
@@ -156,6 +159,7 @@ a[href^="mailto:"] {
 .user-section .btn-logout { color: #ff6b6b; }
 .user-section .btn-logout:hover { background: rgba(255,107,107,0.15); }
 
+/* ОСНОВНОЙ КОНТЕНТ */
 
 .main {
     flex: 1;
@@ -165,6 +169,7 @@ a[href^="mailto:"] {
     width: 100%;
 }
 
+/* СООБЩЕНИЯ */
 
 .alert {
     padding: 10px 16px;
@@ -178,6 +183,7 @@ a[href^="mailto:"] {
 .alert-error { background: #f8d7da; color: #721c24; }
 .alert-info { background: #d1ecf1; color: #0c5460; }
 
+/* КАРТОЧКИ */
 
 .card {
     background: #fff;
@@ -195,16 +201,19 @@ a[href^="mailto:"] {
     color: #0d2b45;
 }
 
+/* Первая буква абзаца в карточке */
 .card p::first-letter {
     font-size: 130%;
     color: #1a4a6e;
     font-weight: 600;
 }
 
+/* Первая строка абзаца */
 .card p::first-line {
     font-weight: 500;
 }
 
+/* КНОПКИ (с изменением курсора) */
 
 .btn {
     display: inline-block;
@@ -216,7 +225,7 @@ a[href^="mailto:"] {
     font-weight: 600;
     font-size: 14px;
     border: none;
-    cursor: pointer; 
+    cursor: pointer; /* курсор-рука */
     transition: all 0.3s;
 }
 
@@ -233,8 +242,10 @@ a[href^="mailto:"] {
 .btn-warning { background: #ffc107; color: #333; cursor: pointer; }
 .btn-warning:hover { background: #e0a800; }
 
+/* Курсор "запрещено" для disabled */
 .btn:disabled { cursor: not-allowed; opacity: 0.5; }
 
+/* ФОРМЫ (псевдоклассы) */
 
 input, select, textarea {
     padding: 8px 12px;
@@ -253,28 +264,35 @@ input:focus, select:focus, textarea:focus {
     box-shadow: 0 0 0 3px rgba(26,74,110,0.15);
 }
 
+/* Доступные элементы */
 input:enabled { background: #fff; }
 
+/* Заблокированные элементы */
 input:disabled, select:disabled, textarea:disabled {
     background: #f0f0f0;
     cursor: not-allowed;
     opacity: 0.7;
 }
 
+/* Обязательные элементы */
 input:required, select:required {
     border-left: 3px solid #dc3545;
 }
 
+/* Валидные */
 input:valid { border-color: #28a745; }
 
+/* Невалидные */
 input:invalid:not(:placeholder-shown) {
     border-color: #dc3545;
     background: #fff5f5;
 }
 
+/* В диапазоне */
 input:in-range { border-color: #28a745; }
 input:out-of-range { border-color: #dc3545; }
 
+/* Флажки и переключатели */
 input[type="checkbox"]:checked,
 input[type="radio"]:checked {
     accent-color: #1a4a6e;
@@ -292,6 +310,7 @@ label {
     color: #0d2b45;
 }
 
+/* ССЫЛКИ В ТЕКСТЕ */
 
 a {
     color: #1a4a6e;
@@ -303,16 +322,19 @@ a:hover { color: #5fc3e4; text-decoration: underline; }
 a:visited { color: #6a4a8e; }
 a:focus { outline: 2px solid #5fc3e4; outline-offset: 2px; }
 
+/* Ссылки для скачивания */
 a[download]::before {
     content: "⬇ ";
     font-weight: bold;
 }
 
+/* Внешние ссылки */
 a[target="_blank"]::after {
     content: " ↗";
     font-size: 0.8em;
 }
 
+/* СПИСКИ */
 
 ul, ol {
     padding-left: 25px;
@@ -324,12 +346,15 @@ li {
     line-height: 1.6;
 }
 
+/* Первый и последний элемент */
 li:first-child { font-weight: 600; }
 li:last-child { font-weight: 600; }
 
+/* Чётные элементы */
 li:nth-child(even) { background: rgba(26,74,110,0.05); }
 
 
+/* ЦИТАТЫ */
 
 q {
     font-style: italic;
@@ -367,6 +392,7 @@ blockquote footer {
     color: #666;
 }
 
+/* ВЫДЕЛЕНИЕ ТЕКСТА */
 
 ::selection {
     background: #5fc3e4;
@@ -381,6 +407,7 @@ blockquote footer {
 
 
 
+/* ТАБЛИЦЫ */
 
 table {
     width: 100%;
@@ -417,12 +444,16 @@ th {
     letter-spacing: 0.5px;
 }
 
+/* Чётные строки */
 tbody tr:nth-child(even) { background: #506579 !important; }
 
+/* Наведение на строку */
 tbody tr:hover { background: #e8f4f8; transition: background 0.2s; }
 
+/* Пустые ячейки */
 td:empty { background: #f0f0f0; }
 
+/* ПОДВАЛ */
 
 .footer {
     background: #0d2b45;
@@ -445,6 +476,7 @@ td:empty { background: #f0f0f0; }
     font-weight: 600;
 }
 
+/* ГЛАВНАЯ: КАТАЛОГ */
 
 .catalog-grid {
     display: grid;
@@ -455,6 +487,7 @@ td:empty { background: #f0f0f0; }
 
 
 
+/* ГЛАВНАЯ: ПАРТНЁРЫ */
 
 .partners-grid {
     display: flex;
@@ -494,6 +527,7 @@ td:empty { background: #f0f0f0; }
     object-fit: contain;
 }
 
+/* ГЛАВНАЯ: АНИМАЦИЯ (*/
 
 .car-animation {
     position: relative;
@@ -653,6 +687,7 @@ td:empty { background: #f0f0f0; }
     pointer-events: none;
 }
 
+/* КЛЮЧЕВЫЕ КАДРЫ */
 
 @keyframes drive-in-out {
     0%   { left: -300px; }   
@@ -693,6 +728,7 @@ td:empty { background: #f0f0f0; }
     100%    { opacity: 0; }
 }
 
+/* АДАПТИВ */
 
 @media (max-width: 768px) {
     .car-animation {
@@ -733,13 +769,27 @@ td:empty { background: #f0f0f0; }
     }
 }
 
+/* НОВОСТИ: OVERFLOW для краткой инфо */
 
 .news-short {
-    white-space: nowrap;    
-    overflow: hidden;       
-    text-overflow: ellipsis; 
+    max-height: 25px;
+    overflow: hidden;
+    position: relative;
+    padding-right: 20px;
 }
 
+.news-short::after {
+    content: "…";
+    position: absolute;
+    bottom: 0;
+    right: 49px;
+    background: #fff;
+    padding-left: 10px;
+    font-weight: bold;
+    color: #1a4a6e;
+}
+
+/* НОВОСТЬ: МНОГОКОЛОНОЧНЫЙ МАКЕТ */
 
 .news-content {
     column-count: 2;
@@ -753,6 +803,7 @@ td:empty { background: #f0f0f0; }
     .news-content { column-count: 1; }
 }
 
+/* КОНТАКТЫ: FLEXBOX */
 
 .contacts-flex {
     display: flex;
@@ -786,6 +837,7 @@ td:empty { background: #f0f0f0; }
     margin-bottom: 15px;
 }
 
+/* ВАКАНСИИ: FLOAT */
 
 .vacancy-float {
     overflow: hidden; /* clearfix */
@@ -818,6 +870,7 @@ td:empty { background: #f0f0f0; }
     .vacancy-item { float: none; width: 100%; }
 }
 
+/* ТЕКСТ: КРАСНАЯ СТРОКА, ИНТЕРВАЛЫ */
 
 .article-text {
     text-indent: 40px;
@@ -825,7 +878,7 @@ td:empty { background: #f0f0f0; }
     letter-spacing: 0.3px;
     word-spacing: 1px;
     text-align: justify;
-    font-variant: small-caps; 
+    font-variant: small-caps; /* капитель */
 }
 
 .article-title {
@@ -833,6 +886,7 @@ td:empty { background: #f0f0f0; }
     letter-spacing: 2px;
 }
 
+/* МЕДИА-ЗАПРОСЫ */
 
 @media (max-width: 1024px) {
     .header-inner { flex-wrap: wrap; }
@@ -857,12 +911,7 @@ td:empty { background: #f0f0f0; }
     .partner-circle { width: 90px; height: 90px; }
 }
 
-@media (max-height: 500px) {
-    .header { position: static; }        
-    .car-animation { height: 160px; }
-    .preloader { width: 40px; height: 40px; bottom: 10px; }
-}
-
+/* ПЕЧАТЬ */
 
 @media print {
     .header, .footer, .nav-menu, .preloader { display: none; }
@@ -870,6 +919,7 @@ td:empty { background: #f0f0f0; }
     .card { border: 1px solid #000; box-shadow: none; }
 }
 
+/* О КОМПАНИИ */
 
 .logo-transform {
     display: block;
@@ -903,6 +953,7 @@ td:empty { background: #f0f0f0; }
     background: #f0f4f8;
 }
 
+/* Содержание с якорями */
 .toc {
     list-style: none;
     padding: 15px 20px;
@@ -916,6 +967,7 @@ td:empty { background: #f0f0f0; }
 .toc a { font-weight: 500; }
 .toc a::before { content: "→ "; color: #5fc3e4; }
 
+/* Стихотворение */
 .poem {
     background: linear-gradient(135deg, #fdf6e3 0%, #f5efe0 100%);
     padding: 20px 25px;
@@ -941,6 +993,7 @@ td:empty { background: #f0f0f0; }
     color: #2c3e50;
 }
 
+/* Листинг */
 .code-block {
     background: #1e1e1e;
     color: #d4d4d4;
@@ -962,6 +1015,7 @@ td:empty { background: #f0f0f0; }
     padding: 0;
 }
 
+/* Реквизиты */
 .requisites {
     background: #f5f5f5;
     padding: 15px 20px;
@@ -974,6 +1028,7 @@ td:empty { background: #f0f0f0; }
     color: #333;
 }
 
+/* Сертификат */
 .certificate {
     position: relative;
     padding: 30px 40px;
@@ -983,11 +1038,26 @@ td:empty { background: #f0f0f0; }
     text-align: center;
     font-family: 'Times New Roman', serif;
     border: 15px solid transparent;
-
-    -webkit-border-image: url("../cert-border.png") 30 round;
-    -moz-border-image: url("../cert-border.png") 30 round;
-    -o-border-image: url("../cert-border.png") 30 round;
-    border-image: url("../cert-border.png") 30 round;
+    -webkit-border-image: repeating-linear-gradient(
+        45deg,
+        #1a4a6e, #1a4a6e 10px,
+        #5fc3e4 10px, #5fc3e4 20px
+    ) 15;
+    -moz-border-image: repeating-linear-gradient(
+        45deg,
+        #1a4a6e, #1a4a6e 10px,
+        #5fc3e4 10px, #5fc3e4 20px
+    ) 15;
+    -o-border-image: repeating-linear-gradient(
+        45deg,
+        #1a4a6e, #1a4a6e 10px,
+        #5fc3e4 10px, #5fc3e4 20px
+    ) 15;
+    border-image: repeating-linear-gradient(
+        45deg,
+        #1a4a6e, #1a4a6e 10px,
+        #5fc3e4 10px, #5fc3e4 20px
+    ) 15;
     z-index: 1;
     box-shadow: 0 8px 24px rgba(0,0,0,0.15);
 }
@@ -1032,6 +1102,7 @@ td:empty { background: #f0f0f0; }
     line-height: 1.6;
 }
 
+/* ТАБЛИЦА ПРОМОКОДОВ */
 
 .promo-table {
     width: 100%;
@@ -1083,15 +1154,18 @@ td:empty { background: #f0f0f0; }
     font-size: 12px;
 }
 
+/* Чётные строки */
 .promo-table tbody tr:nth-child(even) {
     background: #f8f9fa;
 }
 
+/* Наведение на строку */
 .promo-table tbody tr:hover {
     background: #e8f4f8;
     transition: background 0.2s;
 }
 
+/* Активные промокоды */
 .promo-active {
     border-left: 4px solid #28a745;
 }
@@ -1105,6 +1179,7 @@ td:empty { background: #f0f0f0; }
     font-weight: 600;
 }
 
+/* Архивные промокоды */
 .promo-archived {
     border-left: 4px solid #6c757d;
     opacity: 0.8;
@@ -1124,6 +1199,7 @@ td:empty { background: #f0f0f0; }
     text-decoration: line-through;
 }
 
+/* Подвал таблицы */
 .promo-table tfoot td {
     background: #f0f4f8;
     font-weight: 600;
@@ -1133,6 +1209,7 @@ td:empty { background: #f0f0f0; }
     border-top: 2px solid #1a4a6e;
 }
 
+/* СЛОВАРЬ ТЕРМИНОВ */
 
 .custom-markers {
     list-style: none;
@@ -1241,6 +1318,7 @@ td:empty { background: #f0f0f0; }
     to { opacity: 1; transform: translateY(0); }
 }
 
+/* Медиа-запрос для мобильных */
 @media (max-width: 768px) {
     .certificate {
         padding: 20px 15px;
@@ -1289,16 +1367,19 @@ td:empty { background: #f0f0f0; }
 }
 
    
+/* ГЛАВНАЯ: ПОСЛЕДНЯЯ НОВОСТЬ (position)*/
 .latest-news {
     position: relative;
     margin: 20px 0;
 }
 
+/* Карточка новости — отступ слева под иконку */
 .latest-news-card {
     position: relative;
     padding-left: 30px;
 }
 
+/* Иконка газеты — в углу */
 .news-icon {
     position: absolute;
     left: 0px;

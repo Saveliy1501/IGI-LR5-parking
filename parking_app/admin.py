@@ -1,7 +1,7 @@
 from django.contrib import admin
 from .models import (
     Client, Car, ParkingSpot, Invoice, Income,
-    CompanyInfo, News, Term, Contact, Vacancy, Review, PromoCode, Payment, Partner, Service, CartItem
+    CompanyInfo, News, Term, Contact, Vacancy, Review, PromoCode, Payment, Partner, Service, CartItem, SliderSettings
 )
 
 @admin.register(Client)
@@ -95,3 +95,7 @@ class ServiceAdmin(admin.ModelAdmin):
 class CartItemAdmin(admin.ModelAdmin):
     list_display = ['user', 'service', 'quantity', 'get_total_price']
     list_filter = ['user']
+
+@admin.register(SliderSettings)
+class SliderSettingsAdmin(admin.ModelAdmin):
+    list_display = ['delay', 'loop', 'navs', 'pags', 'auto', 'stop_mouse_hover']

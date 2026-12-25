@@ -1,0 +1,132 @@
+{% extends 'parking_app/base.html' %}
+{% load static %}
+
+{% block title %}Как мы паркуем — AutoCar{% endblock %}
+
+{% block content %}
+<h1 class="article-title">Как работает AutoCar</h1>
+<p class="page-lead">Прокрутите страницу вниз — автомобиль сам заедет на стоянку и припаркуется. Прокрутите вверх — уедет обратно.</p>
+
+<!-- ===== Анимация при скроллинге: автопарковка ===== -->
+<section class="park-scroll" id="park-scroll" aria-label="Анимация автоматической парковки">
+    <div class="park-stage">
+        <svg class="park-scene" viewBox="0 0 1000 600" role="img" aria-labelledby="park-title">
+            <title id="park-title">Автомобиль автоматически паркуется на стоянке AutoCar</title>
+            <defs>
+                <g id="car-shape">
+                    <rect x="-80" y="-38" width="160" height="76" rx="18" fill="currentColor" stroke="rgba(0,0,0,0.35)" stroke-width="3"/>
+                    <rect x="-20" y="-30" width="58" height="60" rx="10" fill="#9ad4f5"/>
+                    <rect x="-60" y="-30" width="30" height="60" rx="8" fill="#7fbde0"/>
+                    <rect x="-8" y="-30" width="34" height="60" rx="6" fill="currentColor"/>
+                    <rect x="-8" y="-30" width="34" height="60" rx="6" fill="rgba(0,0,0,0.15)"/>
+                </g>
+                <pattern id="asphalt" width="40" height="40" patternUnits="userSpaceOnUse">
+                    <rect width="40" height="40" class="asphalt"/>
+                    <circle cx="8" cy="12" r="1.2" class="asphalt-dot"/>
+                    <circle cx="28" cy="30" r="1" class="asphalt-dot"/>
+                </pattern>
+            </defs>
+
+            <!-- газон и асфальт -->
+            <rect width="1000" height="600" class="grass"/>
+            <rect x="260" y="60" width="720" height="350" fill="url(#asphalt)"/>
+            <rect x="0" y="410" width="1000" height="135" fill="url(#asphalt)"/>
+            <line x1="0" y1="478" x2="1000" y2="478" class="road-marking"/>
+
+            <!-- парковочные места -->
+            <g class="spots">
+                <path d="M300 80 V290 M400 80 V290 M500 80 V290 M600 80 V290 M700 80 V290 M800 80 V290 M900 80 V290"/>
+                <text x="350" y="310">1</text><text x="450" y="310">2</text><text x="550" y="310">3</text>
+                <text x="650" y="310">4</text><text x="750" y="310">5</text><text x="850" y="310">6</text>
+            </g>
+            <rect x="705" y="88" width="90" height="196" rx="6" class="target-spot" id="target-spot"/>
+            <circle cx="750" cy="70" r="9" class="spot-lamp" id="spot-lamp"/>
+
+            <!-- уже припаркованные машины -->
+            <use href="#car-shape" class="parked parked--1" transform="translate(350 185) rotate(90)"/>
+            <use href="#car-shape" class="parked parked--2" transform="translate(450 185) rotate(-90)"/>
+            <use href="#car-shape" class="parked parked--5" transform="translate(550 185) rotate(-90)"/>
+            <use href="#car-shape" class="parked parked--3" transform="translate(650 185) rotate(90)"/>
+            <use href="#car-shape" class="parked parked--4" transform="translate(850 185) rotate(90)"/>
+
+            <!-- деревья и знак -->
+            <g class="tree"><circle cx="90" cy="120" r="48"/><circle cx="130" cy="200" r="36"/><circle cx="60" cy="300" r="42"/></g>
+            <g class="park-sign" id="park-sign" transform="translate(190 330)">
+                <rect x="-28" y="-28" width="56" height="56" rx="8"/>
+                <text y="14">P</text>
+            </g>
+
+            <!-- шлагбаум -->
+            <g class="barrier" transform="translate(235 548)">
+                <rect x="-14" y="-14" width="28" height="28" rx="4" class="barrier-post"/>
+                <g id="barrier-arm"><rect x="-6" y="-150" width="12" height="150" rx="5" class="barrier-arm"/></g>
+            </g>
+
+            <!-- наш автомобиль -->
+            <g id="my-car" transform="translate(-120 478)">
+                <use href="#car-shape" class="my-car-body"/>
+                <rect x="72" y="-30" width="10" height="16" rx="3" class="headlight-s"/>
+                <rect x="72" y="14" width="10" height="16" rx="3" class="headlight-s"/>
+                <rect x="-84" y="-32" width="8" height="16" rx="3" class="rear-light" id="rear-l"/>
+                <rect x="-84" y="16" width="8" height="16" rx="3" class="rear-light" id="rear-r"/>
+                <circle cx="70" cy="-36" r="5" class="blinker" id="blinker-front"/>
+                <circle cx="-74" cy="-36" r="5" class="blinker" id="blinker-rear"/>
+            </g>
+
+            <!-- надпись по завершении -->
+            <g class="park-done" id="park-done" transform="translate(500 80)">
+                <rect x="-150" y="-30" width="300" height="56" rx="28"/>
+                <text y="8">✔ Припарковано!</text>
+            </g>
+        </svg>
+
+        <ol class="park-steps" id="park-steps">
+            <li data-from="0" data-to="0.15">🚗 Автомобиль подъезжает к стоянке</li>
+            <li data-from="0.15" data-to="0.27">🔓 Номер распознан — шлагбаум открывается</li>
+            <li data-from="0.27" data-to="0.5">🔍 Система ищет свободное место</li>
+            <li data-from="0.5" data-to="0.92">↩️ Парковка задним ходом на место №5</li>
+            <li data-from="0.92" data-to="1.01">✅ Автомобиль припаркован, место занято</li>
+        </ol>
+        <div class="park-progress"><div class="park-progress__bar" id="park-progress"></div></div>
+    </div>
+</section>
+
+<!-- ===== Появление изображений при прокрутке (в обе стороны) ===== -->
+<section class="reveal-section">
+    <h2>Почему выбирают нас</h2>
+    <div class="reveal-row reveal-left">
+        <img src="{% static 'banner1.jpg' %}" alt="Охраняемая территория">
+        <div><h3>Охрана 24/7</h3><p>Круглосуточная охрана и видеонаблюдение по всему периметру.</p></div>
+    </div>
+    <div class="reveal-row reveal-right">
+        <img src="{% static 'banner2.jpg' %}" alt="Удобный въезд">
+        <div><h3>Автоматический въезд</h3><p>Шлагбаум распознаёт номер — не нужно искать пропуск.</p></div>
+    </div>
+    <div class="reveal-row reveal-left">
+        <img src="{% static 'banner3.jpg' %}" alt="Крытый паркинг">
+        <div><h3>Крытые места</h3><p>Отапливаемый паркинг защищает автомобиль от снега и дождя.</p></div>
+    </div>
+    <div class="reveal-row reveal-right">
+        <img src="{% static 'bmw.png' %}" alt="Автомобиль BMW">
+        <div><h3>VIP-зона</h3><p>Отдельная зона для премиальных автомобилей с мойкой и зарядкой.</p></div>
+    </div>
+</section>
+
+<!-- ===== Дополнительная анимация: Web Animations API + requestAnimationFrame ===== -->
+<section class="card meter" id="meter">
+    <h2>🅿️ Паркомат</h2>
+    <p>Нажмите кнопку — монета полетит в паркомат, а счётчик оплаченного времени плавно увеличится.</p>
+    <div class="meter__scene">
+        <div class="meter__coin" id="meter-coin">1 р.</div>
+        <div class="meter__box">
+            <div class="meter__slot"></div>
+            <div class="meter__display"><span id="meter-minutes">0</span> мин</div>
+        </div>
+    </div>
+    <button type="button" class="btn" id="meter-pay">Бросить монету (+30 мин)</button>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{% static 'js/scroll-parking.js' %}"></script>
+{% endblock %}

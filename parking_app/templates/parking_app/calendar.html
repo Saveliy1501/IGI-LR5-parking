@@ -1,4 +1,5 @@
 {% extends 'parking_app/base.html' %}
+{% load static %}
 
 {% block content %}
 <h1>Календарь</h1>
@@ -44,5 +45,33 @@
     </p>
 </div>
 
+<!-- ===== ЛР3, задание 4: генератор полей даты ===== -->
+<section class="card gen" id="date-generator">
+    <h2>📅 Конструктор полей даты</h2>
+    <p>Отметьте флажок — будет создано поле <code>&lt;input type="date"&gt;</code> вместе с полями для настройки
+        его атрибутов (<code>name</code>, <code>min</code>, <code>max</code>, <code>value</code>, <code>required</code>, <code>readonly</code>).
+        Созданные элементы сохраняются и остаются после обновления страницы.</p>
+
+    <div class="gen-toolbar">
+        <label class="gen-trigger">
+            <input type="checkbox" id="gen-trigger"> Сгенерировать поле даты
+        </label>
+        <button type="button" class="btn btn-danger" id="gen-remove-selected">Удалить выбранные</button>
+        <button type="button" class="btn btn-warning" id="gen-clear">Удалить все</button>
+        <span>Элементов: <strong id="gen-count">0</strong></span>
+    </div>
+
+    <form id="gen-form" class="gen-form" novalidate>
+        <div id="gen-list" class="gen-list"></div>
+        <p id="gen-empty" class="gen-empty">Пока нет сгенерированных элементов.</p>
+        <button type="submit" class="btn btn-success">Проверить форму</button>
+        <output id="gen-status" class="gen-status"></output>
+    </form>
+</section>
+
 <p><a href="{% url 'home' %}" class="btn">На главную</a></p>
+{% endblock %}
+
+{% block scripts %}
+<script src="{% static 'js/date-generator.js' %}"></script>
 {% endblock %}

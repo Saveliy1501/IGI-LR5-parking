@@ -215,3 +215,34 @@ class CartItem(models.Model):
     
     def __str__(self):
         return f"{self.user.username} - {self.service.name} x{self.quantity}"
+
+class SliderSettings(models.Model):
+    """Настройки слайдера на главной (меняет администратор)"""
+    delay = models.PositiveIntegerField('Задержка, сек', default=5, validators=[MinValueValidator(1)])
+    loop = models.BooleanField('По кругу (loop)', default=True)
+    navs = models.BooleanField('Стрелки (navs)', default=True)
+    pags = models.BooleanField('Пагинация (pags)', default=True)
+    auto = models.BooleanField('Автопрокрутка (auto)', default=True)
+    stop_mouse_hover = models.BooleanField('Пауза при наведении (stopMouseHover)', default=True)
+
+    class Meta:
+        verbose_name = 'Настройки слайдера'
+        verbose_name_plural = 'Настройки слайдера'
+
+    @classmethod
+    def load(cls):
+        obj, _ = cls.objects.get_or_create(pk=1)
+        return obj
+
+    def to_dict(self):
+        return {
+            'delay': self.delay,
+            'loop': self.loop,
+            'navs': self.navs,
+            'pags': self.pags,
+            'auto': self.auto,
+            'stopMouseHover': self.stop_mouse_hover,
+        }
+
+    def __str__(self):
+        return 'Настройки слайдера'

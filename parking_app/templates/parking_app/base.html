@@ -15,13 +15,28 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
 
+    <!-- Тема применяется до отрисовки страницы, чтобы не было «мигания» -->
+    <script>
+        (function () {
+            try {
+                var saved = localStorage.getItem('theme');
+                if (saved !== 'dark' && saved !== 'light') {
+                    saved = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+                }
+                document.documentElement.setAttribute('data-theme', saved);
+            } catch (e) { document.documentElement.setAttribute('data-theme', 'light'); }
+        })();
+    </script>
+
     <title>{% block title %}AutoCar - Автостоянка в Минске{% endblock %}</title>
 
     <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" href="{% static 'css/lr3.css' %}">
+    {% block extra_head %}{% endblock %}
 </head>
 
 <body>
-    <div class="preloader">
+    <div class="preloader" id="preloader" role="status" aria-label="Загрузка">
         <div class="preloader-ring"></div>
         <div class="preloader-ring preloader-ring-inner"></div>
     </div>
@@ -41,11 +56,14 @@
                 <a href="{% url 'news_list' %}">Новости</a>
                 <a href="{% url 'terms' %}">Словарь</a>
                 <a href="{% url 'contacts' %}">Контакты</a>
+                <a href="{% url 'employees_table' %}">Сотрудники</a>
+                <a href="{% url 'how_it_works' %}">Как паркуем</a>
                 <a href="{% url 'vacancies' %}">Вакансии</a>
                 <a href="{% url 'reviews' %}">Отзывы</a>
                 <a href="{% url 'promocodes' %}">Промокоды</a>
                 <a href="{% url 'privacy' %}">Политика</a>
                 <a href="{% url 'calendar' %}">Календарь</a>
+                <a href="{% url 'js_lab' %}">JS-лаборатория</a>
                 {% if user.is_authenticated %}
                 <a href="{% url 'spots' %}">Места</a>
                 <a href="{% url 'api_page' %}">API</a>
@@ -55,6 +73,15 @@
                 <a href="{% url 'statistics' %}" class="stat-link">📊 Статистика</a>
                 {% endif %}
             </nav>
+
+            <label class="theme-switch" title="Светлая / тёмная тема">
+                <input type="checkbox" id="theme-toggle" aria-label="Тёмная тема">
+                <span class="theme-switch__track">
+                    <span class="theme-switch__icon theme-switch__icon--sun">☀️</span>
+                    <span class="theme-switch__icon theme-switch__icon--moon">🌙</span>
+                    <span class="theme-switch__thumb"></span>
+                </span>
+            </label>
 
             <div class="user-section">
                 {% if user.is_authenticated %}
@@ -93,5 +120,23 @@
             <p>🕐 {% now "d/m/Y H:i:s" %} | Europe/Minsk</p>
         </div>
     </footer>
+
+    <!-- Запрос даты рождения (показывается один раз) -->
+    <dialog class="age-dialog" id="age-dialog">
+        <form method="dialog" class="age-form" id="age-form">
+            <h2>Добро пожаловать в AutoCar!</h2>
+            <label for="age-birthdate">Укажите дату рождения:</label>
+            <input type="date" id="age-birthdate" required>
+            <p class="age-result" id="age-result" aria-live="polite"></p>
+            <div class="age-actions">
+                <button type="submit" class="btn" id="age-submit">Проверить</button>
+                <button type="button" class="btn btn-warning" id="age-close">Закрыть</button>
+            </div>
+        </form>
+    </dialog>
+
+    <script src="{% static 'js/common.js' %}"></script>
+    <script src="{% static 'js/age-check.js' %}"></script>
+    {% block scripts %}{% endblock %}
 </body>
 </html>

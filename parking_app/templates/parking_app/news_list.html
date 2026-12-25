@@ -14,7 +14,7 @@
             </figure>
         {% endif %}
         
-        <p class="news-short"><strong>Кратко:</strong> {{ new.short_content }}</p>
+        <p><strong>Кратко:</strong> {{ new.short_content }}</p>
         <p><small>Добавлено: <time datetime="{{ new.created_at|date:'Y-m-d' }}">{{ new.created_at|date:'d/m/Y' }}</time></small></p>
         
         <a href="{% url 'news_detail' new.id %}" class="btn">📖 Читать далее</a>
